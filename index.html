@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>حكايات حطاب وبرامجنا</title>
-<meta name="description" content="الحكواتي يروي كل يوم أربع حكايات جديدة، ومعها تطبيقاتنا: أذاني وشلّال ولمّة وأصلها وتحديثاتي.">
+<meta name="description" content="الحكواتي يروي كل يوم حكايات جديدة، ومعها تطبيقاتنا: أذاني وشلّال ولمّة وأصلها وتحديثاتي.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حكايات حطاب وبرامجنا">
+<meta property="og:description" content="حكايات الحكواتي وتطبيقاتنا المجانية لأندرويد.">
+<meta property="og:url" content="https://m3tasemalhattab-del.github.io/">
+<meta property="og:image" content="https://yt3.googleusercontent.com/c8738yPn6_uEln9zlGGE_4UB478fzMgP70CpzARNwsx-xNDVJHrI0I2G0Mv77lQKNosF51MEGA=s900-c-k-c0x00ffffff-no-rj">
+<meta name="theme-color" content="#0a0820">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.className='js'</script>
 <style>
 :root{--bg:#0a0820;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.14);--ink:#f6f1e7;--sub:#b9b3d4;--gold:#ffc766;--rose:#ff7a8a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -19,12 +27,11 @@ header{text-align:center;padding:64px 0 36px}
 @keyframes float{50%{transform:translateY(-10px)}}
 h1{font-size:clamp(38px,8vw,72px);font-weight:800;line-height:1.35;background:linear-gradient(100deg,#fff,var(--gold) 45%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(17px,2.6vw,21px);color:var(--sub);max-width:640px;margin:8px auto 0}
-.type{min-height:2em;margin-top:14px;font-size:20px;color:var(--gold);font-weight:700}
 h2{font-size:28px;margin:56px 0 18px;text-align:center}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .card{position:relative;overflow:hidden;display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px 20px;
  backdrop-filter:blur(12px);transition:transform .25s,border-color .25s,box-shadow .25s;transform-style:preserve-3d}
-.card:before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .25s;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--c,#ffc766) 40%,transparent),transparent 70%)}
+.card:before{content:"";pointer-events:none;position:absolute;inset:0;opacity:0;transition:opacity .25s;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--c,#ffc766) 40%,transparent),transparent 70%)}
 .card:hover,.card:focus-visible{border-color:var(--c,var(--gold));box-shadow:0 18px 40px -18px var(--c,var(--gold));outline:none}
 .card:hover:before,.card:focus-visible:before{opacity:1}
 .card>*{position:relative}
@@ -33,7 +40,9 @@ h2{font-size:28px;margin:56px 0 18px;text-align:center}
 .social b{display:block;font-size:19px;margin-top:8px}
 .social span{display:block;color:var(--sub);font-size:14px;direction:ltr}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.chips i{font-style:normal;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 18px}
+.chips a{color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 18px;min-height:44px;display:inline-flex;align-items:center;transition:.2s}
+.chips a:hover,.chips a:focus-visible{border-color:var(--gold);background:rgba(255,199,102,.16);outline:none;transform:translateY(-2px)}
+.hint{text-align:center;color:var(--sub);font-size:14px;margin:-10px 0 14px}
 .app .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--c),#241b55);margin-bottom:12px}
 .app h3{font-size:21px}
 .app p{color:var(--sub);font-size:15px;min-height:54px}
@@ -44,11 +53,21 @@ h2{font-size:28px;margin:56px 0 18px;text-align:center}
 .main div:last-child{flex:1;min-width:230px}
 .support{text-align:center;padding:34px 22px}
 footer{text-align:center;color:var(--sub);padding:46px 0 34px;font-size:14px}
-.reveal{opacity:0;translate:0 26px;transition:opacity .7s,translate .7s}
-.reveal.in{opacity:1;translate:0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0}}
+.js .reveal{opacity:0;translate:0 26px;transition:opacity .7s,translate .7s,transform .25s,border-color .25s,box-shadow .25s}
+.js .reveal.in{opacity:1;translate:0}
+.app:not(.main)>a.btn{position:static}
+.app:not(.main) .btn:after{content:"";position:absolute;inset:0;border-radius:26px}
+.app:not(.main){cursor:pointer}
+.app:focus-within{border-color:var(--c)}
+.app small{color:var(--sub);font-size:.7em}
+.hint.after{margin:14px 0 0}
+.mail{color:var(--sub);font-size:14px;margin-top:10px;user-select:all}
+.notice{background:rgba(255,199,102,.16);border:1px solid var(--gold);border-radius:18px;padding:14px;text-align:center;margin-bottom:14px}
+#toast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:90vw;background:#241b55;border:1px solid var(--gold);border-radius:99px;padding:9px 22px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;translate:0}}
 /* every screen: small phone, phone, phone on its side, tablet, laptop, big screen and TV */
-h1,h2,h3,p,b,i{overflow-wrap:anywhere}
+h1,h2,h3,p,b{overflow-wrap:anywhere}
 h2{font-size:clamp(23px,4.5vw,32px)}
 .wrap{max-width:1040px;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
 .social-grid{grid-template-columns:repeat(6,1fr)}
@@ -56,8 +75,8 @@ h2{font-size:clamp(23px,4.5vw,32px)}
 .social-grid>a:nth-child(n+4){grid-column:span 3}
 .apps{grid-template-columns:1fr}
 .btn{min-height:44px;line-height:26px}
-@media (min-width:560px){.apps{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:900px){.social-grid{grid-template-columns:repeat(5,1fr)}.social-grid>a,.social-grid>a:nth-child(n+4){grid-column:auto}.apps{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:700px){.apps{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.social-grid{grid-template-columns:repeat(5,1fr)}.social-grid>a,.social-grid>a:nth-child(n+4){grid-column:auto}}
 @media (max-width:559px){.social-grid>a,.social-grid>a:nth-child(n+4){grid-column:span 3}.social-grid>a:last-child{grid-column:1/-1}}
 @media (max-width:359px){.social-grid>a,.social-grid>a:nth-child(n+4){grid-column:1/-1}.wrap{padding-inline:12px}.social span{font-size:12px}}
 @media (max-height:500px) and (orientation:landscape){header{padding:24px 0 12px}.moon{width:84px;height:84px}h1{font-size:38px}}
@@ -70,8 +89,7 @@ h2{font-size:clamp(23px,4.5vw,32px)}
 <header>
   <div class="moon" role="img" aria-label="شعار حكايات حطاب"></div>
   <h1>حكايات حطاب</h1>
-  <p class="lead">الحكواتي يروي كل يوم أربع حكايات جديدة: قصصًا عجيبة وحقائق موثّقة من كل زمان ومكان.</p>
-  <p class="type" id="type" aria-live="off">رحلات ابن بطوطة</p>
+  <p class="lead">الحكواتي يروي كل يوم حكايات جديدة: قصصًا عجيبة وحقائق موثّقة من كل زمان ومكان.</p>
 </header>
 
 <section aria-labelledby="f">
@@ -97,23 +115,32 @@ h2{font-size:clamp(23px,4.5vw,32px)}
 
 <section aria-labelledby="s">
   <h2 id="s">سلاسلنا</h2>
-  <div class="chips reveal"><i>🧭 رحلات ابن بطوطة</i><i>🌾 حوران وسوريا</i><i>🌴 الإمارات</i><i>✨ ماذا لو؟</i><i>🕌 التاريخ الإسلامي</i><i>🎙️ بودكاست حكايات حطاب</i></div>
+  <p class="hint">اضغط على السلسلة لمشاهدتها</p>
+  <div class="chips reveal">
+    <a href="https://www.youtube.com/playlist?list=PLMhmqTHxJ7JY" target="_blank" rel="noopener">🧭 رحلات ابن بطوطة</a>
+    <a href="https://www.youtube.com/playlist?list=PLV2PD6zE8f5E" target="_blank" rel="noopener">🌾 حوران وسوريا</a>
+    <a href="https://www.youtube.com/playlist?list=PLD60zVA4V3Y4" target="_blank" rel="noopener">🌴 الإمارات</a>
+    <a href="https://www.youtube.com/playlist?list=PLfVJfcZdnTIE" target="_blank" rel="noopener">✨ ماذا لو؟</a>
+    <a href="https://www.youtube.com/playlist?list=PLdiWqc_Us8Qw" target="_blank" rel="noopener">🕌 قصص إسلامية</a>
+    <a href="https://www.youtube.com/playlist?list=PLdOQhl5zHtYQ" target="_blank" rel="noopener">🎙️ بودكاست حكايات حطاب</a>
+  </div>
 </section>
 
 <section aria-labelledby="a">
   <h2 id="a">تطبيقاتنا لأندرويد</h2>
+  <p class="notice" id="inapp" hidden>التنزيل لا يعمل من داخل هذا التطبيق. افتح الصفحة في متصفح Chrome. <button class="btn" type="button" id="copylink">انسخ رابط الصفحة</button></p>
   <div class="grid apps">
     <article class="card app main reveal" style="--c:#2fbf9b">
       <div class="ic">🕌</div>
-      <div><h3>أذاني <small>3.6</small></h3>
-      <p>مواقيت الصلاة والأذان، والمصحف والأذكار، وسماء تتحرك مع طقس مدينتك، وتطبيق للساعة. مجاني ودون إعلانات.</p>
-      <a class="btn" href="apk/Athani-3.6.apk" download>تنزيل للموبايل</a> <a class="btn off" href="apk/Athani-Watch-3.0.zip" download>تطبيق الساعة 3.0 مع شرح التثبيت</a></div>
+      <div><h3>أذاني <small>3.9</small></h3>
+      <p>مواقيت الصلاة والأذان مع ضبط بالثواني، والمصحف والأذكار وورد الليل، وخلفيات لشاشة القفل، وزكاة المال بسعر الذهب، وأدوات للشاشة الرئيسية، وسماء تتحرك مع طقس مدينتك، وتطبيق للساعة. مجاني ودون إعلانات.</p>
+      <a class="btn" href="apk/Athani-3.9.apk" download>تنزيل للموبايل</a> <a class="btn off" href="apk/Athani-Watch-3.2.zip" download>تطبيق الساعة 3.2 مع شرح التثبيت</a></div>
     </article>
-    <article class="card app reveal" style="--c:#31a8ff"><div class="ic">⬇</div><h3>شلّال</h3><p>مدير تنزيلات سريع يرتّب ملفاتك.</p><span class="btn off" data-file="">قريبًا</span></article>
-    <article class="card app reveal" style="--c:#35d6b0"><div class="ic">🧲</div><h3>لمّة</h3><p>يجمع الصور والملفات من صفحة واحدة دفعة واحدة.</p><a class="btn" href="apk/Lamma-2.9.apk" download>تنزيل</a></article>
-    <article class="card app reveal" style="--c:#b48cff"><div class="ic">🔎</div><h3>أصلها</h3><p>ابحث بالصورة، واعرف أين ظهرت أول مرة.</p><a class="btn" href="apk/Aslha-2.7.apk" download>تنزيل</a></article>
-    <article class="card app reveal" style="--c:#ff9f7a"><div class="ic">🔄</div><h3>تحديثاتي</h3><p>يخبرك بالتطبيقات التي لها نسخة أحدث.</p><a class="btn" href="apk/Tahdithati-2.3.apk" download>تنزيل</a></article>
+    <article class="card app reveal" style="--c:#35d6b0"><div class="ic">🧲</div><h3>لمّة <small>2.9</small></h3><p>يجمع الصور والملفات من صفحة واحدة دفعة واحدة.</p><a class="btn" href="apk/Lamma-2.9.apk" download>تنزيل</a></article>
+    <article class="card app reveal" style="--c:#b48cff"><div class="ic">🔎</div><h3>أصلها <small>2.7</small></h3><p>ابحث بالصورة، واعرف أين ظهرت أول مرة.</p><a class="btn" href="apk/Aslha-2.7.apk" download>تنزيل</a></article>
+    <article class="card app reveal" style="--c:#ff9f7a"><div class="ic">🔄</div><h3>تحديثاتي <small>2.3</small></h3><p>يخبرك بالتطبيقات التي لها نسخة أحدث.</p><a class="btn" href="apk/Tahdithati-2.3.apk" download>تنزيل</a></article>
   </div>
+  <p class="hint after">بعد التنزيل افتح الملف، واسمح للمتصفح بالتثبيت إن طلب منك الهاتف ذلك.</p>
 </section>
 
 <section aria-labelledby="p">
@@ -121,31 +148,37 @@ h2{font-size:clamp(23px,4.5vw,32px)}
   <div class="card support reveal">
     <p>أفضل دعم: اشترك، وفعّل الجرس، وشارك الحكاية مع من تحب.<br>وللرعاية والإعلان راسلنا.</p>
     <a class="btn" href="https://www.youtube.com/@hikayathattab?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a>
-    <a class="btn off" href="mailto:hikayathattab@gmail.com">راسلنا</a>
+    <a class="btn off" id="mail" href="mailto:hikayathattab@gmail.com">راسلنا</a>
+    <p class="mail" dir="ltr">hikayathattab@gmail.com</p>
   </div>
 </section>
+<div id="toast" role="status"></div>
 <footer>الشارقة، الإمارات · © 2027 حكايات حطاب</footer>
 </div>
 <script>
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // stars that drift, with a shooting star now and then
 const c=document.getElementById('sky'),g=c.getContext('2d');let W,H,S=[];
-function size(){W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:Math.min(170,W/7)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,p:Math.random()*7}))}
-addEventListener('resize',size);size();
+function size(){const same=W===innerWidth;W=c.width=innerWidth;H=c.height=innerHeight;if(same){if(calm)draw(0);return}S=Array.from({length:Math.min(170,W/7)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,p:Math.random()*7}))}
+size();addEventListener('resize',size);
 function draw(t){g.clearRect(0,0,W,H);for(const s of S){g.globalAlpha=.35+.6*Math.abs(Math.sin(t/900+s.p));g.fillStyle='#fff';g.beginPath();g.arc((s.x+t*s.r*.004)%W,s.y,s.r,0,7);g.fill()}
  const u=(t%7000)/900;if(u<1){const x=W*.85-u*W*.45,y=H*.08+u*H*.22;const l=g.createLinearGradient(x,y,x+90,y-36);l.addColorStop(0,'rgba(255,230,180,'+(1-u)+')');l.addColorStop(1,'transparent');g.globalAlpha=1;g.strokeStyle=l;g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x+90,y-36);g.stroke()}
  if(!calm)requestAnimationFrame(draw)}
 draw(0);if(!calm)requestAnimationFrame(draw);
 // cards lean towards the pointer
-document.querySelectorAll('.card').forEach(e=>{e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect(),x=v.clientX-r.left,y=v.clientY-r.top;e.style.setProperty('--x',x+'px');e.style.setProperty('--y',y+'px');
+document.querySelectorAll('a.card,.app').forEach(e=>{e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect(),x=v.clientX-r.left,y=v.clientY-r.top;e.style.setProperty('--x',x+'px');e.style.setProperty('--y',y+'px');
  if(!calm&&v.pointerType==='mouse'&&r.width<500)e.style.transform=`perspective(700px) rotateX(${(.5-y/r.height)*9}deg) rotateY(${(x/r.width-.5)*9}deg) translateY(-4px)`});
  e.addEventListener('pointerleave',()=>e.style.transform='')});
 // sections appear as they are reached
 const io=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&(x.target.classList.add('in'),io.unobserve(x.target))),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
-// the series written out one after another
-const words=['رحلات ابن بطوطة','حوران وسوريا','حكايات من الإمارات','ماذا لو؟','التاريخ الإسلامي'],t=document.getElementById('type');
-if(!calm){let w=0,n=0,back=false;(function step(){const s=words[w];n+=back?-1:1;t.textContent=s.slice(0,n)||'\u00a0';let d=back?40:85;if(!back&&n===s.length){back=true;d=1500}else if(back&&n===0){back=false;w=(w+1)%words.length;d=300}setTimeout(step,d)})()}
+// copying, with a short message
+function say(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function copy(v,m){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>say(m),()=>say(v))}
+document.getElementById('mail').addEventListener('click',()=>copy('hikayathattab@gmail.com','نُسخ البريد الإلكتروني'));
+// browsers inside social apps cannot download files
+if(/Instagram|FBAN|FBAV|TikTok|musical_ly|BytedanceWebview|Barcelona|; wv\)/.test(navigator.userAgent)){document.getElementById('inapp').hidden=false;
+ document.getElementById('copylink').addEventListener('click',()=>copy(location.href,'نُسخ الرابط'))}
 </script>
 </body>
 </html>
