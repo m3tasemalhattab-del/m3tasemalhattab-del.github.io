@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حكايات حطاب وبرامجنا</title>
+<meta name="description" content="الحكواتي يروي كل يوم أربع حكايات جديدة، ومعها تطبيقاتنا: أذاني وشلّال ولمّة وأصلها وتحديثاتي.">
+<style>
+:root{--bg:#0a0820;--card:rgba(255,255,255,.065);--line:rgba(255,255,255,.14);--ink:#f6f1e7;--sub:#b9b3d4;--gold:#ffc766;--rose:#ff7a8a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;color:var(--ink);line-height:1.8;min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(1100px 700px at 80% -10%,#3a1d6e 0,transparent 60%),radial-gradient(900px 600px at -10% 40%,#0d3b66 0,transparent 55%),var(--bg)}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+header{text-align:center;padding:64px 0 36px}
+.moon{width:118px;height:118px;margin:0 auto 18px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 46px rgba(255,199,102,.45);
+ background:#1a1240 url("https://yt3.googleusercontent.com/c8738yPn6_uEln9zlGGE_4UB478fzMgP70CpzARNwsx-xNDVJHrI0I2G0Mv77lQKNosF51MEGA=s900-c-k-c0x00ffffff-no-rj") center/cover;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+h1{font-size:clamp(38px,8vw,72px);font-weight:800;line-height:1.35;background:linear-gradient(100deg,#fff,var(--gold) 45%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.6vw,21px);color:var(--sub);max-width:640px;margin:8px auto 0}
+.type{min-height:2em;margin-top:14px;font-size:20px;color:var(--gold);font-weight:700}
+h2{font-size:28px;margin:56px 0 18px;text-align:center}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{position:relative;overflow:hidden;display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px 20px;
+ backdrop-filter:blur(12px);transition:transform .25s,border-color .25s,box-shadow .25s;transform-style:preserve-3d}
+.card:before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .25s;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--c,#ffc766) 40%,transparent),transparent 70%)}
+.card:hover,.card:focus-visible{border-color:var(--c,var(--gold));box-shadow:0 18px 40px -18px var(--c,var(--gold));outline:none}
+.card:hover:before,.card:focus-visible:before{opacity:1}
+.card>*{position:relative}
+.social{text-align:center}
+.social svg{width:46px;height:46px;fill:var(--c)}
+.social b{display:block;font-size:19px;margin-top:8px}
+.social span{display:block;color:var(--sub);font-size:14px;direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chips i{font-style:normal;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 18px}
+.app .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--c),#241b55);margin-bottom:12px}
+.app h3{font-size:21px}
+.app p{color:var(--sub);font-size:15px;min-height:54px}
+.btn{display:inline-block;margin-top:12px;border-radius:99px;padding:9px 22px;font-weight:700;text-decoration:none;background:linear-gradient(90deg,var(--gold),#ff9f5a);color:#1c0f00;border:0}
+.btn.off{background:var(--card);color:var(--sub);border:1px solid var(--line)}
+.main{grid-column:1/-1;display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:30px}
+.main .ic{width:92px;height:92px;font-size:44px;border-radius:28px;margin:0}
+.main div:last-child{flex:1;min-width:230px}
+.support{text-align:center;padding:34px 22px}
+footer{text-align:center;color:var(--sub);padding:46px 0 34px;font-size:14px}
+.reveal{opacity:0;translate:0 26px;transition:opacity .7s,translate .7s}
+.reveal.in{opacity:1;translate:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0}}
+/* every screen: small phone, phone, phone on its side, tablet, laptop, big screen and TV */
+h1,h2,h3,p,b,i{overflow-wrap:anywhere}
+h2{font-size:clamp(23px,4.5vw,32px)}
+.wrap{max-width:1040px;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.social-grid{grid-template-columns:repeat(6,1fr)}
+.social-grid>a{grid-column:span 2;padding-inline:8px}
+.social-grid>a:nth-child(n+4){grid-column:span 3}
+.apps{grid-template-columns:1fr}
+.btn{min-height:44px;line-height:26px}
+@media (min-width:560px){.apps{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){.social-grid{grid-template-columns:repeat(5,1fr)}.social-grid>a,.social-grid>a:nth-child(n+4){grid-column:auto}.apps{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:559px){.social-grid>a,.social-grid>a:nth-child(n+4){grid-column:span 3}.social-grid>a:last-child{grid-column:1/-1}}
+@media (max-width:359px){.social-grid>a,.social-grid>a:nth-child(n+4){grid-column:1/-1}.wrap{padding-inline:12px}.social span{font-size:12px}}
+@media (max-height:500px) and (orientation:landscape){header{padding:24px 0 12px}.moon{width:84px;height:84px}h1{font-size:38px}}
+@media (min-width:1600px){html{zoom:1.25}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+  <div class="moon" role="img" aria-label="شعار حكايات حطاب"></div>
+  <h1>حكايات حطاب</h1>
+  <p class="lead">الحكواتي يروي كل يوم أربع حكايات جديدة: قصصًا عجيبة وحقائق موثّقة من كل زمان ومكان.</p>
+  <p class="type" id="type" aria-live="off">رحلات ابن بطوطة</p>
+</header>
+
+<section aria-labelledby="f">
+  <h2 id="f">تابعوا الحكواتي</h2>
+  <div class="grid social-grid">
+    <a class="card social reveal" style="--c:#ff3b3b" href="https://www.youtube.com/@hikayathattab" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.3V8.7L15.6 12z"/></svg>
+      <b>يوتيوب</b><span>@hikayathattab</span></a>
+    <a class="card social reveal" style="--c:#35e6e0" href="https://www.tiktok.com/@hikayathattab" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 2c.4 2.6 1.9 4.3 4.5 4.5v3.2a8.6 8.6 0 0 1-4.5-1.4v6.9a6.8 6.8 0 1 1-6.8-6.8c.4 0 .7 0 1 .1v3.4a3.5 3.5 0 1 0 2.5 3.3V2z"/></svg>
+      <b>تيك توك</b><span>@hikayathattab</span></a>
+    <a class="card social reveal" style="--c:#ff5fa2" href="https://www.instagram.com/hk_ta1/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zm5.3-3.8a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>
+      <b>إنستغرام</b><span>@hk_ta1</span></a>
+    <a class="card social reveal" style="--c:#4a90ff" href="https://www.facebook.com/hikayathattab" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.900V12h2.500V9.800c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.2 2.200.2v2.500h-1.300c-1.200 0-1.600.8-1.600 1.600V12h2.800l-.4 2.900h-2.400v7A10 10 0 0 0 22 12z"/></svg>
+      <b>فيسبوك</b><span>@hikayathattab</span></a>
+    <a class="card social reveal" style="--c:#e9e4ff" href="https://www.threads.com/@hk_ta1" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#e9e4ff" stroke-width="2" stroke-linecap="round" d="M19.500 8C18.200 4.500 15.500 3 12 3c-5.500 0-8.500 3.800-8.500 9s3 9 8.500 9c4.600 0 7.500-2.500 7.500-5.300 0-2.500-2.400-4.200-6-4.200-3 0-4.700 1.4-4.700 3.100 0 1.6 1.4 2.7 3.100 2.7 2.4 0 3.800-1.800 3.800-5 0-2.800-1.500-4.500-3.900-4.500-1.500 0-2.600.6-3.300 1.7"/></svg>
+      <b>ثريدز</b><span>@hk_ta1</span></a>
+  </div>
+</section>
+
+<section aria-labelledby="s">
+  <h2 id="s">سلاسلنا</h2>
+  <div class="chips reveal"><i>🧭 رحلات ابن بطوطة</i><i>🌾 حوران وسوريا</i><i>🌴 الإمارات</i><i>✨ ماذا لو؟</i><i>🕌 التاريخ الإسلامي</i><i>🎙️ بودكاست حكايات حطاب</i></div>
+</section>
+
+<section aria-labelledby="a">
+  <h2 id="a">تطبيقاتنا لأندرويد</h2>
+  <div class="grid apps">
+    <article class="card app main reveal" style="--c:#2fbf9b">
+      <div class="ic">🕌</div>
+      <div><h3>أذاني <small>3.6</small></h3>
+      <p>مواقيت الصلاة والأذان، والمصحف والأذكار، وسماء تتحرك مع طقس مدينتك، وتطبيق للساعة. مجاني ودون إعلانات.</p>
+      <a class="btn" href="apk/Athani-3.6.apk" download>تنزيل للموبايل</a> <a class="btn off" href="apk/Athani-Watch-3.0.zip" download>تطبيق الساعة 3.0 مع شرح التثبيت</a></div>
+    </article>
+    <article class="card app reveal" style="--c:#31a8ff"><div class="ic">⬇</div><h3>شلّال</h3><p>مدير تنزيلات سريع يرتّب ملفاتك.</p><span class="btn off" data-file="">قريبًا</span></article>
+    <article class="card app reveal" style="--c:#35d6b0"><div class="ic">🧲</div><h3>لمّة</h3><p>يجمع الصور والملفات من صفحة واحدة دفعة واحدة.</p><a class="btn" href="apk/Lamma-2.9.apk" download>تنزيل</a></article>
+    <article class="card app reveal" style="--c:#b48cff"><div class="ic">🔎</div><h3>أصلها</h3><p>ابحث بالصورة، واعرف أين ظهرت أول مرة.</p><a class="btn" href="apk/Aslha-2.7.apk" download>تنزيل</a></article>
+    <article class="card app reveal" style="--c:#ff9f7a"><div class="ic">🔄</div><h3>تحديثاتي</h3><p>يخبرك بالتطبيقات التي لها نسخة أحدث.</p><a class="btn" href="apk/Tahdithati-2.3.apk" download>تنزيل</a></article>
+  </div>
+</section>
+
+<section aria-labelledby="p">
+  <h2 id="p">ادعمنا أو أعلن معنا</h2>
+  <div class="card support reveal">
+    <p>أفضل دعم: اشترك، وفعّل الجرس، وشارك الحكاية مع من تحب.<br>وللرعاية والإعلان راسلنا.</p>
+    <a class="btn" href="https://www.youtube.com/@hikayathattab?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a>
+    <a class="btn off" href="mailto:hikayathattab@gmail.com">راسلنا</a>
+  </div>
+</section>
+<footer>الشارقة، الإمارات · © 2027 حكايات حطاب</footer>
+</div>
+<script>
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// stars that drift, with a shooting star now and then
+const c=document.getElementById('sky'),g=c.getContext('2d');let W,H,S=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:Math.min(170,W/7)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,p:Math.random()*7}))}
+addEventListener('resize',size);size();
+function draw(t){g.clearRect(0,0,W,H);for(const s of S){g.globalAlpha=.35+.6*Math.abs(Math.sin(t/900+s.p));g.fillStyle='#fff';g.beginPath();g.arc((s.x+t*s.r*.004)%W,s.y,s.r,0,7);g.fill()}
+ const u=(t%7000)/900;if(u<1){const x=W*.85-u*W*.45,y=H*.08+u*H*.22;const l=g.createLinearGradient(x,y,x+90,y-36);l.addColorStop(0,'rgba(255,230,180,'+(1-u)+')');l.addColorStop(1,'transparent');g.globalAlpha=1;g.strokeStyle=l;g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x+90,y-36);g.stroke()}
+ if(!calm)requestAnimationFrame(draw)}
+draw(0);if(!calm)requestAnimationFrame(draw);
+// cards lean towards the pointer
+document.querySelectorAll('.card').forEach(e=>{e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect(),x=v.clientX-r.left,y=v.clientY-r.top;e.style.setProperty('--x',x+'px');e.style.setProperty('--y',y+'px');
+ if(!calm&&v.pointerType==='mouse'&&r.width<500)e.style.transform=`perspective(700px) rotateX(${(.5-y/r.height)*9}deg) rotateY(${(x/r.width-.5)*9}deg) translateY(-4px)`});
+ e.addEventListener('pointerleave',()=>e.style.transform='')});
+// sections appear as they are reached
+const io=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&(x.target.classList.add('in'),io.unobserve(x.target))),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+// the series written out one after another
+const words=['رحلات ابن بطوطة','حوران وسوريا','حكايات من الإمارات','ماذا لو؟','التاريخ الإسلامي'],t=document.getElementById('type');
+if(!calm){let w=0,n=0,back=false;(function step(){const s=words[w];n+=back?-1:1;t.textContent=s.slice(0,n)||'\u00a0';let d=back?40:85;if(!back&&n===s.length){back=true;d=1500}else if(back&&n===0){back=false;w=(w+1)%words.length;d=300}setTimeout(step,d)})()}
+</script>
+</body>
+</html>
